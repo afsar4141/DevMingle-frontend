@@ -8,6 +8,7 @@ import { BASE_URL } from './utils/constants'
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState("");
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -20,8 +21,8 @@ const Login = () => {
             dispatch(addUser(res.data))
             return navigate("/");
 
-        }catch(error){
-            console.log(error)
+        }catch(err){
+            setError(err?.response?.data || "Something went wrong");
         }
         
     }
@@ -49,6 +50,7 @@ const Login = () => {
                             placeholder="Type your password" />
                         </fieldset>
                     </div>
+                    <p className="text-red-500">{error}</p>
                     <div className="card-actions justify-center">
                         <button className="btn btn-primary" onClick={handlelogin}>
                             Login
