@@ -16,12 +16,12 @@ const UserCard = ({ user }) => {
       );
       dispatch(removeUserFromFeed(userId));
     } catch (err) {
-        
+
     }
   };
 
   return (
-    <div className="card bg-base-300 w-96 h-120 shadow-xl">
+    <div className="card bg-base-300 w-96 h-115 shadow-xl">
       <figure>
         <img src={user.photoUrl} alt="photo" />
       </figure>

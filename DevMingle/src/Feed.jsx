@@ -2,13 +2,12 @@ import axios from "axios";
 import { BASE_URL } from "./utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { addFeed } from "./utils/feedSlice";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import UserCard from "./UserCard";
 
 const Feed = () => {
   const feed = useSelector((store) => store.feed);
   const dispatch = useDispatch();
-  const [error, setError] = useState("");
 
   const getFeed = async () => {
     if (feed) return;
@@ -18,10 +17,7 @@ const Feed = () => {
       });
       dispatch(addFeed(res?.data?.data));
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Something went wrong while fetching the feed."
-      );
+      //TODO: handle error
     }
   };
 
